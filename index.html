@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Boussoles de Bertrand Schwartz - Mission Locale Pays Basque</title>
+    <link href="https://fonts.googleapis.com/css2?family=Muli:ital,wght@0,400;0,700;1,400&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Muli', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .header-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            height: 100px;
+            width: auto;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .theme-btn.orange { background: #f39200; }
+        .theme-btn.green { background: #95c11f; }
+        .theme-btn.blue { background: #2897d5; }
+        .theme-btn.purple { background: #a3195b; }
+        .theme-btn.pink { background: #d60b52; }
+        .theme-btn.brick { background: #9f3d3f; }
+
+        .card-display {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            width: 297px;
+            height: 420px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card.pastel-bg {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(243, 146, 0, 0.03) 100%);
+        }
+
+        .card.pastel-bg.green {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(149, 193, 31, 0.03) 100%);
+        }
+
+        .card.pastel-bg.blue {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(40, 151, 213, 0.03) 100%);
+        }
+
+        .card.pastel-bg.purple {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(163, 25, 91, 0.03) 100%);
+        }
+
+        .card.pastel-bg.pink {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(214, 11, 82, 0.03) 100%);
+        }
+
+        .card.pastel-bg.brick {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(159, 61, 63, 0.03) 100%);
+        }
+
+        .card.pastel-bg.brown {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(139, 69, 19, 0.03) 100%);
+        }
+
+        .card.pastel-bg.teal {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(0, 128, 128, 0.03) 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .card-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #f39200;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #f39200;
+        }
+
+        .card-content {
+            padding: 60px 30px 30px;
+            height: calc(100% - 90px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #2c3e50;
+            margin-bottom: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Muli', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 80px;
+            right: 30px;
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: #000;
+            opacity: 0.3;
+        }
+
+        .source {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 9px;
+            font-style: italic;
+            color: #6c757d;
+            text-align: right;
+            line-height: 1.3;
+            max-width: 200px;
+        }
+
+        .logo {
+            display: none;
+        }
+
+        .network-emblem {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            opacity: 0.8;
+        }
+
+        .network-emblem img {
+            height: 105px;
+            width: auto;
+            filter: grayscale(10%);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .card-info {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .view-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: 2px solid #2c3e50;
+            background: white;
+            color: #2c3e50;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active, .view-btn:hover {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .card-verso {
+            width: 297px;
+            height: 420px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid #f39200;
+        }
+
+        .verso-logo {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 24px;
+            width: auto;
+            z-index: 10;
+            max-width: 200px;
+        }
+
+        .verso-number {
+            font-size: 120px;
+            font-weight: 900;
+            color: #2c3e50;
+            font-family: 'Muli', sans-serif;
+            letter-spacing: -5px;
+        }
+
+        .verso-signature {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Pacifico', cursive;
+            font-size: 180px;
+            color: #000;
+            opacity: 0.05;
+            z-index: 1;
+        }
+
+        .verso-reference {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            text-align: center;
+            font-size: 10px;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+
+        .annexe-view {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .annexe-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .annexe-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .annexe-subtitle {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .annexe-entry {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-left: 5px solid #f39200;
+            background: #f8f9fa;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .annexe-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .annexe-quote {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .annexe-source {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        .annexe-key {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2897d5;
+        }
+
+        .annexe-key-title {
+            font-weight: 700;
+            color: #2897d5;
+            margin-bottom: 8px;
+        }
+
+        .annexe-context {
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .annexe-reflection {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f39200;
+        }
+
+        .annexe-reflection-title {
+            font-weight: 700;
+            color: #f39200;
+            margin-bottom: 8px;
+        }
+
+        .game-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .game-header h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .game-header p {
+            margin: 0 0 25px 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .game-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-btn.primary {
+            background: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .game-btn.primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .game-btn.secondary {
+            background: #4ecdc4;
+            color: white;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .game-btn.secondary:hover {
+            background: #26d0ce;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.6);
+        }
+
+        .game-btn.tertiary {
+            background: #45b7d1;
+            color: white;
+            box-shadow: 0 4px 15px rgba(69, 183, 209, 0.4);
+        }
+
+        .game-btn.tertiary:hover {
+            background: #2196f3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(69, 183, 209, 0.6);
+        }
+
+        .theme-selector {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-selector h3 {
+            margin: 0 0 20px 0;
+            font-size: 1.3rem;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .theme-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-icon {
+            font-size: 2rem;
+        }
+
+        .theme-name {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .theme-count {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .game-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .game-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .game-modal h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .game-rules {
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .game-rules h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .game-rules ul {
+            padding-left: 20px;
+        }
+
+        .game-rules li {
+            margin-bottom: 10px;
+        }
+
+        .close-modal {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .draw-animation {
+            animation: cardDraw 0.8s ease-out;
+        }
+
+        @keyframes cardDraw {
+            0% {
+                transform: scale(0.8) rotateY(180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1) rotateY(90deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1) rotateY(0deg);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 250px;
+                height: 355px;
+            }
+            
+            .quote {
+                font-size: 20px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-section {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-modal-content {
+                padding: 20px;
+                margin: 10px;
+                max-height: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://media.canva.com/v2/image-resize/format:PNG/height:545/quality:100/uri:ifs%3A%2F%2FM%2Fed37dac0-a9e4-493f-a470-f98f4a7d2810/watermark:F/width:392?csig=AAAAAAAAAAAAAAAAAAAAAMs-_EiSTr77QCCJ0Cuy_-ufOhKFSkZV_ROUOuN6vE_J&exp=1760945487&osig=AAAAAAAAAAAAAAAAAAAAAFlhIyKRjUN-NaRz2MMMIa8uHBs-t2EDnYOLDYMd9TJH&signer=media-rpc&x-canva-quality=thumbnail_large" alt="Logo Mission Locale Pays Basque" class="header-logo" onerror="this.style.display='none';">
+            <h1>Les citations de Bertrand Schwartz</h1>
+            <p>Mission Locale Pays Basque 2025 - Prototype des cartes</p>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2>🎲 Mode Jeu - Réflexion Collective</h2>
+                <p>Tirez une carte au hasard et explorez ensemble les idées de Bertrand Schwartz</p>
+            </div>
+            
+            <div class="game-controls">
+                <button class="game-btn primary" onclick="drawRandomCard()">🎯 Tirer une carte</button>
+                <button class="game-btn secondary" onclick="drawThemeCard()">🎲 Carte par thème</button>
+                <button class="game-btn tertiary" onclick="showGameRules()">📋 Règles du jeu</button>
+            </div>
+            
+            <div class="theme-selector hidden" id="themeSelector">
+                <h3>Choisissez un thème :</h3>
+                <div class="theme-grid">
+                    <button class="theme-card orange" onclick="drawFromTheme('orange')">
+                        <span class="theme-icon">🟠</span>
+                        <span class="theme-name">Accompagnement global</span>
+                        <span class="theme-count">10 cartes</span>
+                    </button>
+                    <button class="theme-card green" onclick="drawFromTheme('green')">
+                        <span class="theme-icon">🟢</span>
+                        <span class="theme-name">Mobilité & ouverture</span>
+                        <span class="theme-count">5 cartes</span>
+                    </button>
+                    <button class="theme-card blue" onclick="drawFromTheme('blue')">
+                        <span class="theme-icon">🔵</span>
+                        <span class="theme-name">Santé & dignité</span>
+                        <span class="theme-count">5 cartes</span>
+                    </button>
+                    <button class="theme-card purple" onclick="drawFromTheme('purple')">
+                        <span class="theme-icon">🟣</span>
+                        <span class="theme-name">Citoyenneté & engagement</span>
+                        <span class="theme-count">5 cartes</span>
+                    </button>
+                    <button class="theme-card pink" onclick="drawFromTheme('pink')">
+                        <span class="theme-icon">🔴</span>
+                        <span class="theme-name">Institutions & dispositifs</span>
+                        <span class="theme-count">5 cartes</span>
+                    </button>
+                    <button class="theme-card brick" onclick="drawFromTheme('brick')">
+                        <span class="theme-icon">🟡</span>
+                        <span class="theme-name">Sens du travail</span>
+                        <span class="theme-count">5 cartes</span>
+                    </button>
+                    <button class="theme-card" style="background: rgba(255, 255, 255, 0.9);" onclick="drawFromTheme('brown')">
+                        <span class="theme-icon">🟤</span>
+                        <span class="theme-name">Formation</span>
+                        <span class="theme-count">4 cartes</span>
+                    </button>
+                    <button class="theme-card" style="background: rgba(255, 255, 255, 0.9);" onclick="drawFromTheme('teal')">
+                        <span class="theme-icon">🔷</span>
+                        <span class="theme-name">Travail & valeur</span>
+                        <span class="theme-count">4 cartes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="theme-btn orange" onclick="changeTheme('orange', '#f39200')">🟠 Accompagnement global</button>
+            <button class="theme-btn green" onclick="changeTheme('green', '#95c11f')">🟢 Mobilité & ouverture</button>
+            <button class="theme-btn blue" onclick="changeTheme('blue', '#2897d5')">🔵 Santé & dignité</button>
+            <button class="theme-btn purple" onclick="changeTheme('purple', '#a3195b')">🟣 Citoyenneté & engagement</button>
+            <button class="theme-btn pink" onclick="changeTheme('pink', '#d60b52')">🔴 Institutions & dispositifs</button>
+            <button class="theme-btn brick" onclick="changeTheme('brick', '#9f3d3f')">🟡 Sens du travail et relation humaine</button>
+            <button class="theme-btn" style="background: #8b4513;" onclick="changeTheme('brown', '#8b4513')">🟤 Formation</button>
+            <button class="theme-btn" style="background: #008080;" onclick="changeTheme('teal', '#008080')">🔷 Travail & valeur</button>
+        </div>
+
+        <div class="card-display" id="rectoView">
+            <div class="card" id="card">
+                <div class="card-border" id="cardBorder"></div>
+                <div class="card-number" id="cardNumber">1.1</div>
+                <div class="card-content">
+                    <div class="quote" id="quote">
+                        "L'insertion ne peut se concevoir que dans une approche globale de la personne."
+                    </div>
+                </div>
+                <div class="network-emblem">
+                    <img src="https://media.canva.com/v2/image-resize/format:PNG/height:550/quality:100/uri:ifs%3A%2F%2FM%2F41287ce3-e891-412b-b606-78f5273a713f/watermark:F/width:311?csig=AAAAAAAAAAAAAAAAAAAAAP1BDPhVlOFeU16Nbz4PQpjzpksB5W5TZICleak76INv&exp=1760944897&osig=AAAAAAAAAAAAAAAAAAAAAG64_5gTMDCOzW7nEkBzevbj219eLeoDU-OQnYCSEHac&signer=media-rpc&x-canva-quality=thumbnail_large" alt="Réseau des Missions Locales" onerror="this.style.display='none';">
+                </div>
+                <div class="signature">BS</div>
+                <div class="source">
+                    Bertrand Schwartz, Rapport sur l'insertion sociale et professionnelle des jeunes, La Documentation Française, 1981, p. 45
+                </div>
+                <div class="logo">MLPB</div>
+            </div>
+        </div>
+
+        <div class="card-display hidden" id="versoView">
+            <div class="card-verso">
+                <img src="https://media.canva.com/v2/image-resize/format:PNG/height:27/quality:100/uri:ifs%3A%2F%2FM%2F6871ac16-16dc-4620-81d8-d7f4553832d4/watermark:F/width:550?csig=AAAAAAAAAAAAAAAAAAAAAKZaONsRani4KjYTNYVyj85MOXQo-vFJQN4ip0mhSN14&exp=1760944590&osig=AAAAAAAAAAAAAAAAAAAAAFRgMKiNNZDFWMIyOUlS-OVFUvAeaIX5WZdrqX6si0K5&signer=media-rpc&x-canva-quality=thumbnail_large" alt="Logo Mission Locale" class="verso-logo" onerror="this.style.display='none';">
+                <div class="verso-signature">BS</div>
+                <div class="verso-number" id="versoNumber">1.1</div>
+                <div class="verso-reference">
+                    Pour la contextualisation, se référer à l'annexe n° 1.1 à 6.10<br>
+                    Rapport Schwartz (1981)
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden" id="annexeView">
+            <div class="annexe-view">
+                <div class="annexe-header">
+                    <div class="annexe-title">📘 ANNEXE – CONTEXTUALISATIONS</div>
+                    <div class="annexe-subtitle">Les Boussoles de Bertrand Schwartz</div>
+                </div>
+                
+                <div class="annexe-entry" id="annexeContent">
+                    <div class="annexe-number" id="annexeNumber">1.1</div>
+                    <div class="annexe-quote" id="annexeQuote">"Aucun jeune ne doit rester sans solution."</div>
+                    <div class="annexe-source" id="annexeSource">(Bertrand Schwartz, Rapport sur l'insertion sociale et professionnelle des jeunes, La Documentation Française, 1981, p. 5)</div>
+                    
+                    <div class="annexe-key">
+                        <div class="annexe-key-title">💡 Idée clé :</div>
+                        <div id="annexeKey">L'accompagnement est un droit, pas une faveur.</div>
+                    </div>
+                    
+                    <div class="annexe-context" id="annexeContext">
+                        Cette affirmation fondatrice pose le principe d'universalité de l'accompagnement des jeunes. Schwartz refuse l'idée que certains jeunes puissent être abandonnés par la société. Il s'agit d'un engagement collectif qui dépasse les logiques de mérite individuel. Cette vision humaniste place la solidarité au cœur du projet des Missions Locales, considérant que chaque jeune, quelles que soient ses difficultés, mérite une attention particulière et des solutions adaptées à sa situation.
+                    </div>
+                    
+                    <div class="annexe-reflection">
+                        <div class="annexe-reflection-title">🖋 À réfléchir :</div>
+                        <div id="annexeReflection">En quoi ce principe s'incarne-t-il dans nos pratiques actuelles ?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-controls">
+            <button class="view-btn active" id="rectoBtn" onclick="showView('recto')">Recto</button>
+            <button class="view-btn" id="versoBtn" onclick="showView('verso')">Verso</button>
+            <button class="view-btn" id="annexeBtn" onclick="showView('annexe')">Annexe</button>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="previousCard()">← Précédente</button>
+            <button class="nav-btn" onclick="printCard()">🖨️ Imprimer cette carte</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextCard()">Suivante →</button>
+        </div>
+
+        <div class="card-info">
+            <p>Carte <span id="currentCard">1</span> sur <span id="totalCards">38</span> - Thème : <span id="currentTheme">Accompagnement global</span></p>
+            <p>Format A6 (105 × 148 mm) - Aperçu agrandi pour visualisation</p>
+        </div>
+
+        <!-- Game Rules Modal -->
+        <div class="game-modal hidden" id="gameModal">
+            <div class="game-modal-content">
+                <h2>📋 Règles du Jeu - Les Boussoles de Schwartz</h2>
+                <div class="game-rules">
+                    <h3>🎯 Objectif</h3>
+                    <p>Favoriser la réflexion collective sur les pratiques d'accompagnement en s'appuyant sur les idées fondatrices de Bertrand Schwartz.</p>
+                    
+                    <h3>🎲 Modalités de jeu</h3>
+                    <ul>
+                        <li><strong>Participants :</strong> 3 à 12 personnes (idéal : 6-8)</li>
+                        <li><strong>Durée :</strong> 45 minutes à 1h30 selon le nombre de cartes</li>
+                        <li><strong>Matériel :</strong> Les cartes Boussoles (physiques ou numériques)</li>
+                    </ul>
+                    
+                    <h3>🎮 Déroulement</h3>
+                    <ul>
+                        <li><strong>Phase 1 - Tirage (2 min) :</strong> Un participant tire une carte au hasard ou choisit un thème</li>
+                        <li><strong>Phase 2 - Lecture silencieuse (3 min) :</strong> Chacun lit la citation, l'idée clé et le contexte</li>
+                        <li><strong>Phase 3 - Réaction spontanée (5 min) :</strong> Tour de table : première réaction à chaud</li>
+                        <li><strong>Phase 4 - Approfondissement (10 min) :</strong> Discussion collective sur le contexte et les enjeux</li>
+                        <li><strong>Phase 5 - Ancrage pratique (10 min) :</strong> "Comment cela résonne-t-il avec nos pratiques ?"</li>
+                        <li><strong>Phase 6 - Engagement (5 min) :</strong> Chacun formule un engagement concret inspiré de la carte</li>
+                    </ul>
+                    
+                    <h3>🎪 Variantes</h3>
+                    <ul>
+                        <li><strong>Mode Sprint :</strong> 15 min par carte pour des sessions courtes</li>
+                        <li><strong>Mode Débat :</strong> Confronter deux cartes de thèmes différents</li>
+                        <li><strong>Mode Projet :</strong> Choisir 3 cartes pour construire un projet d'équipe</li>
+                        <li><strong>Mode Formation :</strong> Une carte par séance de formation continue</li>
+                    </ul>
+                    
+                    <h3>💡 Conseils d'animation</h3>
+                    <ul>
+                        <li>Créer un climat de confiance et d'écoute bienveillante</li>
+                        <li>Encourager le partage d'expériences concrètes</li>
+                        <li>Éviter les jugements, privilégier la curiosité</li>
+                        <li>Prendre des notes des engagements pour un suivi ultérieur</li>
+                        <li>Alterner les rôles d'animation entre les participants</li>
+                    </ul>
+                    
+                    <h3>🎯 Questions guides</h3>
+                    <ul>
+                        <li>"Qu'est-ce qui vous interpelle dans cette citation ?"</li>
+                        <li>"Avez-vous vécu une situation qui illustre cette idée ?"</li>
+                        <li>"Quels obstacles rencontrons-nous pour appliquer ce principe ?"</li>
+                        <li>"Quelle action concrète pourrions-nous mettre en place ?"</li>
+                    </ul>
+                </div>
+                <button class="close-modal" onclick="closeGameModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            // 1. ACCOMPAGNEMENT GLOBAL (10 cartes)
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.1',
+                quote: "Aucun jeune ne doit rester sans solution.",
+                page: 5,
+                source: "Introduction générale (phrase clé du rapport)",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'accompagnement est un droit, pas une faveur.",
+                context: "Cette affirmation fondatrice pose le principe d'universalité de l'accompagnement des jeunes. Schwartz refuse l'idée que certains jeunes puissent être abandonnés par la société. Il s'agit d'un engagement collectif qui dépasse les logiques de mérite individuel. Cette vision humaniste place la solidarité au cœur du projet des Missions Locales, considérant que chaque jeune, quelles que soient ses difficultés, mérite une attention particulière et des solutions adaptées à sa situation.",
+                reflection: "En quoi ce principe s'incarne-t-il dans nos pratiques actuelles ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.2',
+                quote: "L'insertion des jeunes ne se réduit pas à l'emploi : elle suppose un projet de vie.",
+                page: 33,
+                source: "Chapitre II \"L'insertion, un processus global\"",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'insertion est globale, pas seulement professionnelle.",
+                context: "Schwartz dépasse la vision réductrice qui limite l'insertion à la seule dimension professionnelle. Il prône une approche holistique qui prend en compte tous les aspects de la vie du jeune : logement, santé, relations sociales, formation, culture. Cette vision systémique reconnaît que les difficultés sont souvent interconnectées et nécessitent des réponses coordonnées. L'emploi devient alors un élément d'un projet de vie plus large.",
+                reflection: "Comment articulons-nous les différentes dimensions de l'accompagnement dans nos pratiques ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.3',
+                quote: "Il faut garantir à chaque jeune un droit à l'accompagnement.",
+                page: 42,
+                source: "Recommandations générales",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'accompagnement comme droit fondamental.",
+                context: "Cette déclaration transforme l'accompagnement d'une aide ponctuelle en un droit inaliénable. Schwartz inscrit cette démarche dans une logique de justice sociale et d'égalité des chances. Il ne s'agit plus de charité ou de bienveillance, mais d'une obligation collective envers chaque jeune. Cette approche juridique et éthique fonde la légitimité des Missions Locales et leur mission de service public.",
+                reflection: "Comment garantissons-nous concrètement ce droit à l'accompagnement sur notre territoire ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.4',
+                quote: "L'action éducative, sociale et professionnelle ne peut être dissociée.",
+                page: 46,
+                source: "Chapitre III \"La nécessité d'une approche globale\"",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'indissociabilité des dimensions d'accompagnement.",
+                context: "Schwartz refuse le cloisonnement traditionnel entre les différents champs d'intervention. Il prône une approche systémique où éducation, social et professionnel s'articulent et se renforcent mutuellement. Cette vision intégrée nécessite une coordination entre les acteurs et une formation pluridisciplinaire des intervenants. Elle implique aussi de dépasser les logiques sectorielles pour construire des parcours cohérents.",
+                reflection: "Comment décloisonnons-nous nos interventions pour garantir cette approche globale ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.5',
+                quote: "La diversité des situations appelle la diversité des réponses.",
+                page: 52,
+                source: "Section \"Des parcours différenciés\"",
+                themeName: 'Accompagnement global',
+                keyIdea: "Personnalisation contre standardisation.",
+                context: "Face à l'hétérogénéité des publics jeunes, Schwartz prône l'adaptation des dispositifs plutôt que leur uniformisation. Cette approche différenciée reconnaît que chaque jeune a un parcours unique, des besoins spécifiques et des potentialités particulières. Elle implique une grande flexibilité des structures et une capacité d'innovation permanente pour créer des réponses sur mesure.",
+                reflection: "Nos dispositifs sont-ils suffisamment flexibles pour s'adapter à la diversité des situations ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.6',
+                quote: "L'aide apportée aux jeunes doit être globale, personnalisée et continue.",
+                page: 54,
+                source: "Chapitre IV \"L'accompagnement personnalisé\"",
+                themeName: 'Accompagnement global',
+                keyIdea: "Les trois piliers de l'accompagnement efficace.",
+                context: "Schwartz définit les caractéristiques essentielles d'un accompagnement de qualité. La globalité évite la fragmentation, la personnalisation respecte l'individualité, la continuité assure la cohérence dans le temps. Ces trois dimensions sont indissociables et constituent le socle méthodologique des Missions Locales. Elles exigent une organisation spécifique et des compétences professionnelles adaptées.",
+                reflection: "Comment évaluons-nous la globalité, la personnalisation et la continuité de nos accompagnements ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.7',
+                quote: "Il faut partir des besoins du jeune et non des structures existantes.",
+                page: 45,
+                source: "Chapitre III",
+                themeName: 'Accompagnement global',
+                keyIdea: "Inverser la logique d'intervention.",
+                context: "Cette inversion de perspective révolutionne l'approche traditionnelle des politiques publiques. Au lieu d'adapter les jeunes aux dispositifs existants, Schwartz propose d'adapter les dispositifs aux besoins réels. Cette démarche bottom-up nécessite une écoute fine des territoires, une analyse des besoins et une capacité d'innovation organisationnelle. Elle place l'usager au centre du système.",
+                reflection: "Partons-nous vraiment des besoins des jeunes ou de nos contraintes organisationnelles ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.8',
+                quote: "Le jeune doit être acteur de son propre parcours.",
+                page: 56,
+                source: "Section \"Le rôle du jeune dans son insertion\"",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'autonomisation comme objectif central.",
+                context: "Schwartz refuse l'assistanat et prône l'émancipation. Le jeune n'est pas un bénéficiaire passif mais un acteur de son devenir. Cette approche responsabilisante nécessite de développer les capacités d'analyse, de choix et d'action des jeunes. Elle implique un accompagnement qui soutient sans se substituer, qui guide sans imposer. L'objectif est l'autonomie progressive et l'appropriation du parcours par le jeune lui-même.",
+                reflection: "Comment favorisons-nous la prise d'initiative et l'autonomie des jeunes que nous accompagnons ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.9',
+                quote: "L'insertion est d'abord un processus éducatif.",
+                page: 31,
+                source: "Chapitre II",
+                themeName: 'Accompagnement global',
+                keyIdea: "La dimension éducative de l'insertion.",
+                context: "Schwartz replace l'éducation au cœur du processus d'insertion. Il ne s'agit pas seulement de former à un métier, mais de développer la personne dans toutes ses dimensions. Cette approche éducative globale vise l'épanouissement personnel, l'acquisition de compétences sociales et civiques, et la construction d'un projet de vie. Elle nécessite des méthodes pédagogiques adaptées et une posture éducative de la part des accompagnateurs.",
+                reflection: "Comment intégrons-nous cette dimension éducative dans nos pratiques d'accompagnement ?"
+            },
+            {
+                theme: 'orange',
+                color: '#f39200',
+                number: '1.10',
+                quote: "L'accompagnement ne doit pas enfermer, mais ouvrir des possibles.",
+                page: 58,
+                source: "Synthèse finale",
+                themeName: 'Accompagnement global',
+                keyIdea: "L'ouverture des horizons comme finalité.",
+                context: "Cette citation synthétise la philosophie de Schwartz : l'accompagnement doit être émancipateur. Il s'agit d'élargir les perspectives, de révéler les potentialités, d'ouvrir des chemins inexplorés. Cette approche s'oppose aux logiques d'orientation précoce ou de canalisation vers des filières prédéterminées. Elle nécessite une connaissance fine des opportunités du territoire et une capacité à révéler les talents cachés.",
+                reflection: "Nos accompagnements ouvrent-ils réellement de nouveaux horizons aux jeunes ?"
+            },
+            // 2. MOBILITÉ & OUVERTURE (5 cartes)
+            {
+                theme: 'green',
+                color: '#95c11f',
+                number: '2.1',
+                quote: "Tout jeune doit pouvoir quitter un moment son environnement habituel pour découvrir d'autres réalités.",
+                page: 74,
+                source: "Chapitre IV \"Ouverture et mobilité\"",
+                themeName: 'Mobilité & ouverture',
+                keyIdea: "La mobilité comme facteur d'émancipation.",
+                context: "Cette citation fondamentale pose le principe d'un droit à la mobilité pour tous les jeunes. Schwartz considère que l'ouverture à d'autres territoires, d'autres cultures, d'autres modes de vie permet aux jeunes de développer leur autonomie, leur confiance en soi et leurs compétences. Cette mobilité peut être géographique, professionnelle, culturelle ou sociale. Elle brise l'isolement et élargit les horizons, constituant un levier essentiel d'insertion et d'épanouissement personnel.",
+                reflection: "Quels dispositifs de mobilité proposons-nous aux jeunes de notre territoire ?"
+            },
+            {
+                theme: 'green',
+                color: '#95c11f',
+                number: '2.2',
+                quote: "La mobilité géographique est un facteur d'émancipation et d'apprentissage.",
+                page: 75,
+                source: "Chapitre IV \"Ouverture et mobilité\"",
+                themeName: 'Mobilité & ouverture',
+                keyIdea: "L'émancipation par le déplacement.",
+                context: "Schwartz établit un lien direct entre mobilité géographique et développement personnel. Le changement d'environnement stimule l'adaptation, développe l'autonomie et révèle des capacités insoupçonnées. Cette approche dépasse la simple découverte touristique pour devenir un véritable processus formatif. La mobilité devient ainsi un outil pédagogique qui transforme le rapport à soi et au monde, favorisant la prise de confiance et l'acquisition de nouvelles compétences.",
+                reflection: "Comment accompagnons-nous les jeunes dans leurs projets de mobilité géographique ?"
+            },
+            {
+                theme: 'green',
+                color: '#95c11f',
+                number: '2.3',
+                quote: "Les échanges européens et internationaux constituent une école de citoyenneté.",
+                page: 77,
+                source: "Chapitre IV \"Ouverture et mobilité\"",
+                themeName: 'Mobilité & ouverture',
+                keyIdea: "La mobilité internationale comme formation civique.",
+                context: "La dimension européenne et internationale de la mobilité dépasse l'enrichissement personnel pour devenir un apprentissage de la citoyenneté. La confrontation à d'autres systèmes politiques, sociaux et culturels développe l'esprit critique et la compréhension des enjeux collectifs. Cette ouverture au monde forme des citoyens éclairés, capables de comprendre les interdépendances et de participer aux débats démocratiques. Elle combat les replis identitaires et nourrit l'engagement civique.",
+                reflection: "Nos dispositifs de mobilité développent-ils la conscience citoyenne des jeunes ?"
+            },
+            {
+                theme: 'green',
+                color: '#95c11f',
+                number: '2.4',
+                quote: "Il faut développer les formes d'accueil et de déplacement pour que la mobilité ne soit pas un privilège.",
+                page: 76,
+                source: "Chapitre IV \"Ouverture et mobilité\"",
+                themeName: 'Mobilité & ouverture',
+                keyIdea: "Démocratiser l'accès à la mobilité.",
+                context: "Schwartz dénonce la reproduction des inégalités dans l'accès à la mobilité. Il plaide pour que les opportunités de déplacement ne bénéficient pas qu'aux jeunes déjà privilégiés. Cette vision égalitaire nécessite un accompagnement renforcé, une préparation adaptée et des dispositifs de soutien financier et logistique. L'objectif est de lever tous les obstacles - financiers, culturels, psychologiques - qui peuvent freiner la mobilité des jeunes les plus éloignés de ces opportunités.",
+                reflection: "Nos dispositifs de mobilité sont-ils vraiment accessibles à tous les jeunes ?"
+            },
+            {
+                theme: 'green',
+                color: '#95c11f',
+                number: '2.5',
+                quote: "La mobilité n'est pas une contrainte, c'est une ouverture.",
+                page: 79,
+                source: "Conclusion du chapitre \"Mobilité\"",
+                themeName: 'Mobilité & ouverture',
+                keyIdea: "Transformer la perception de la mobilité.",
+                context: "Cette conclusion synthétise la philosophie de Schwartz sur la mobilité. Il s'agit de dépasser les représentations négatives qui associent mobilité à déracinement ou contrainte économique. La mobilité doit être présentée et vécue comme une opportunité d'enrichissement, un élargissement des possibles, une chance de découverte. Cette approche positive nécessite un travail sur les représentations et un accompagnement qui sécurise les parcours de mobilité pour qu'ils soient choisis et non subis.",
+                reflection: "Comment transformons-nous la perception de la mobilité chez les jeunes que nous accompagnons ?"
+            },
+            // 3. SANTÉ, LOGEMENT & DIGNITÉ (5 cartes)
+            {
+                theme: 'blue',
+                color: '#2897d5',
+                number: '3.1',
+                quote: "On ne peut parler d'insertion sans parler de santé.",
+                page: 64,
+                source: "Chapitre III \"Les conditions de vie\"",
+                themeName: 'Santé, logement & dignité',
+                keyIdea: "La santé comme dimension incontournable de l'insertion.",
+                context: "Cette affirmation place la santé au cœur du processus d'insertion. Schwartz refuse de dissocier insertion professionnelle et bien-être physique et mental. La santé n'est pas un préalable à l'insertion, elle en est une composante essentielle. Cette approche globale reconnaît que les difficultés de santé peuvent être à la fois cause et conséquence de l'exclusion. Elle nécessite une prise en charge coordonnée qui articule accompagnement social, professionnel et sanitaire.",
+                reflection: "Comment intégrons-nous la dimension santé dans nos parcours d'insertion ?"
+            },
+            {
+                theme: 'blue',
+                color: '#2897d5',
+                number: '3.2',
+                quote: "Le logement est la première condition d'une vie digne.",
+                page: 66,
+                source: "Chapitre III \"Les conditions de vie\"",
+                themeName: 'Santé, logement & dignité',
+                keyIdea: "Le logement comme socle de la dignité humaine.",
+                context: "Schwartz identifie le logement comme un préalable fondamental à toute démarche d'insertion. Sans domicile fixe, il est difficile de chercher un emploi, de se former, de se soigner ou de construire des relations sociales stables. Le logement n'est pas qu'un toit : c'est un espace d'intimité, de sécurité et de construction identitaire. Cette approche place la dignité humaine au centre des préoccupations et reconnaît le logement comme un droit fondamental.",
+                reflection: "Comment prenons-nous en compte la problématique du logement dans nos accompagnements ?"
+            },
+            {
+                theme: 'blue',
+                color: '#2897d5',
+                number: '3.3',
+                quote: "La sécurité matérielle et affective est un préalable à tout apprentissage.",
+                page: 68,
+                source: "Chapitre III \"Les conditions de vie\"",
+                themeName: 'Santé, logement & dignité',
+                keyIdea: "La sécurité comme condition d'apprentissage.",
+                context: "Cette citation établit un lien direct entre sécurité et capacité d'apprentissage. Schwartz reconnaît que l'insécurité matérielle (logement, ressources) et affective (relations, estime de soi) constitue un obstacle majeur au développement des compétences. La précarité mobilise toute l'énergie psychique et ne laisse pas de place pour l'apprentissage. Cette approche nécessite de sécuriser les parcours avant d'engager les démarches de formation ou d'insertion professionnelle.",
+                reflection: "Comment créons-nous les conditions de sécurité nécessaires aux apprentissages ?"
+            },
+            {
+                theme: 'blue',
+                color: '#2897d5',
+                number: '3.4',
+                quote: "Le travail sur la santé, la culture et le logement doit être mené de front avec l'emploi.",
+                page: 69,
+                source: "Chapitre III \"Les conditions de vie\"",
+                themeName: 'Santé, logement & dignité',
+                keyIdea: "L'approche simultanée et coordonnée.",
+                context: "Schwartz prône une intervention simultanée sur tous les aspects de la vie du jeune. Il refuse la logique séquentielle qui voudrait résoudre d'abord les problèmes de logement et de santé avant d'aborder l'emploi. Cette approche systémique reconnaît les interactions entre les différentes dimensions de l'insertion. Elle nécessite une coordination entre professionnels et une vision globale du parcours du jeune.",
+                reflection: "Nos équipes travaillent-elles de manière coordonnée sur toutes les dimensions de l'insertion ?"
+            },
+            {
+                theme: 'blue',
+                color: '#2897d5',
+                number: '3.5',
+                quote: "La santé n'est pas un domaine séparé, mais une dimension de la vie sociale.",
+                page: 71,
+                source: "Chapitre III \"Les conditions de vie\"",
+                themeName: 'Santé, logement & dignité',
+                keyIdea: "La santé comme fait social total.",
+                context: "Cette vision sociologique de la santé dépasse l'approche purement médicale. Schwartz considère que la santé est déterminée par les conditions sociales, économiques et culturelles. Cette approche nécessite d'agir sur l'environnement social autant que sur les comportements individuels. Elle implique une collaboration étroite entre secteur sanitaire et social, et une prise en compte des déterminants sociaux de la santé dans l'accompagnement des jeunes.",
+                reflection: "Comment prenons-nous en compte les déterminants sociaux de la santé dans nos pratiques ?"
+            },
+            // 4. CITOYENNETÉ & ENGAGEMENT (5 cartes)
+            {
+                theme: 'purple',
+                color: '#a3195b',
+                number: '4.1',
+                quote: "Les jeunes doivent être associés à la définition des politiques qui les concernent.",
+                page: 82,
+                source: "Chapitre V \"Citoyenneté et participation\"",
+                themeName: 'Citoyenneté & engagement',
+                keyIdea: "La participation des jeunes aux décisions publiques.",
+                context: "Cette citation fondamentale pose le principe de la démocratie participative appliquée aux jeunes. Schwartz refuse que les politiques jeunesse soient conçues sans les principaux intéressés. Il prône une approche collaborative où les jeunes deviennent co-constructeurs des dispositifs qui leur sont destinés. Cette vision révolutionnaire transforme les jeunes de simples bénéficiaires en acteurs politiques légitimes, capables d'analyser leurs besoins et de proposer des solutions adaptées.",
+                reflection: "Comment associons-nous concrètement les jeunes à la conception de nos dispositifs ?"
+            },
+            {
+                theme: 'purple',
+                color: '#a3195b',
+                number: '4.2',
+                quote: "On ne forme pas un citoyen sans le rendre acteur.",
+                page: 84,
+                source: "Chapitre V \"Citoyenneté et participation\"",
+                themeName: 'Citoyenneté & engagement',
+                keyIdea: "L'apprentissage par l'action citoyenne.",
+                context: "Cette formule synthétise la pédagogie civique de Schwartz. La citoyenneté ne s'apprend pas dans les livres mais par l'expérience concrète de l'engagement. Il faut créer des situations où les jeunes expérimentent la prise de responsabilité, la délibération collective et l'action transformatrice. Cette approche active développe les compétences civiques autant que la confiance en soi et le sentiment d'efficacité personnelle.",
+                reflection: "Nos accompagnements permettent-ils aux jeunes d'expérimenter concrètement la citoyenneté ?"
+            },
+            {
+                theme: 'purple',
+                color: '#a3195b',
+                number: '4.3',
+                quote: "L'insertion, c'est aussi l'accès à la citoyenneté et à la responsabilité.",
+                page: 83,
+                source: "Chapitre V \"Citoyenneté et participation\"",
+                themeName: 'Citoyenneté & engagement',
+                keyIdea: "L'insertion comme processus d'émancipation civique.",
+                context: "Schwartz élargit la définition de l'insertion au-delà de la seule dimension professionnelle. Être inséré, c'est aussi devenir un citoyen à part entière, capable d'exercer ses droits et d'assumer ses responsabilités. Cette vision globale lie développement personnel et engagement civique, autonomie individuelle et participation collective. L'insertion devient ainsi un processus d'émancipation qui transforme le jeune en acteur social responsable.",
+                reflection: "Comment articulons-nous insertion professionnelle et formation citoyenne ?"
+            },
+            {
+                theme: 'purple',
+                color: '#a3195b',
+                number: '4.4',
+                quote: "La société ne peut demander la participation des jeunes sans leur offrir des espaces de participation.",
+                page: 85,
+                source: "Chapitre V \"Citoyenneté et participation\"",
+                themeName: 'Citoyenneté & engagement',
+                keyIdea: "La réciprocité des devoirs sociaux.",
+                context: "Cette citation dénonce l'hypocrisie d'une société qui exigerait l'engagement des jeunes sans leur donner les moyens de s'engager. Schwartz plaide pour la création d'espaces réels de participation où les jeunes peuvent exercer leur citoyenneté. Il ne suffit pas d'appeler à la participation, il faut créer les structures, les méthodes et les opportunités qui la rendent possible et efficace.",
+                reflection: "Quels espaces de participation réelle proposons-nous aux jeunes de notre territoire ?"
+            },
+            {
+                theme: 'purple',
+                color: '#a3195b',
+                number: '4.5',
+                quote: "Le service à la collectivité est un moyen d'éducation civique et sociale.",
+                page: 87,
+                source: "Chapitre V \"Citoyenneté et participation\"",
+                themeName: 'Citoyenneté & engagement',
+                keyIdea: "L'utilité sociale comme école de citoyenneté.",
+                context: "Schwartz valorise l'engagement au service de la collectivité comme un puissant levier de formation civique. En contribuant au bien commun, les jeunes développent leur conscience sociale, leur sens des responsabilités et leur compréhension des enjeux collectifs. Cette approche par l'utilité sociale transforme l'engagement en expérience formatrice qui développe à la fois les compétences et les valeurs citoyennes.",
+                reflection: "Comment encourageons-nous l'engagement des jeunes au service de la collectivité ?"
+            },
+            // 5. INSTITUTIONS & DISPOSITIFS (5 cartes)
+            {
+                theme: 'pink',
+                color: '#d60b52',
+                number: '5.1',
+                quote: "Les dispositifs doivent être simples, lisibles, accessibles à tous.",
+                page: 99,
+                source: "Chapitre VI \"Les institutions au service de la jeunesse\"",
+                themeName: 'Institutions & dispositifs',
+                keyIdea: "La simplicité comme condition d'efficacité.",
+                context: "Schwartz dénonce la complexité excessive des dispositifs publics qui décourage les jeunes et leurs familles. Il prône une approche de simplification administrative qui privilégie la clarté et l'accessibilité. Cette exigence de simplicité ne signifie pas simplisme, mais adaptation des procédures aux capacités réelles des usagers. L'objectif est de lever tous les obstacles bureaucratiques qui peuvent freiner l'accès aux droits et aux services.",
+                reflection: "Nos dispositifs sont-ils vraiment simples et compréhensibles pour tous les jeunes ?"
+            },
+            {
+                theme: 'pink',
+                color: '#d60b52',
+                number: '5.2',
+                quote: "Les politiques publiques doivent s'adapter aux réalités locales et non l'inverse.",
+                page: 101,
+                source: "Chapitre VI \"Les institutions au service de la jeunesse\"",
+                themeName: 'Institutions & dispositifs',
+                keyIdea: "La territorialisation des politiques publiques.",
+                context: "Schwartz prône une approche décentralisée qui reconnaît la diversité des territoires et des besoins locaux. Il refuse l'uniformisation nationale qui ignore les spécificités géographiques, économiques et culturelles. Cette adaptation locale nécessite une connaissance fine des territoires, une capacité d'innovation et une autonomie d'action des structures locales. L'efficacité des politiques publiques passe par leur ancrage territorial.",
+                reflection: "Comment adaptons-nous les dispositifs nationaux aux spécificités de notre territoire ?"
+            },
+            {
+                theme: 'pink',
+                color: '#d60b52',
+                number: '5.3',
+                quote: "La coordination des acteurs est une nécessité impérieuse.",
+                page: 102,
+                source: "Chapitre VI \"Les institutions au service de la jeunesse\"",
+                themeName: 'Institutions & dispositifs',
+                keyIdea: "Dépasser les cloisonnements institutionnels.",
+                context: "Face à la complexité des situations des jeunes, Schwartz identifie la coordination comme un impératif absolu. Les réponses sectorielles et cloisonnées sont inefficaces face à des problématiques multidimensionnelles. Cette coordination nécessite de dépasser les logiques de territoire institutionnel, de créer des langages communs et de développer une culture de coopération. L'objectif est de proposer aux jeunes des parcours cohérents malgré la multiplicité des acteurs.",
+                reflection: "Comment améliorons-nous concrètement la coordination entre nos partenaires ?"
+            },
+            {
+                theme: 'pink',
+                color: '#d60b52',
+                number: '5.4',
+                quote: "L'institution doit se mettre au service du jeune, non le jeune au service de l'institution.",
+                page: 105,
+                source: "Chapitre VI \"Les institutions au service de la jeunesse\"",
+                themeName: 'Institutions & dispositifs',
+                keyIdea: "Inverser la logique institutionnelle traditionnelle.",
+                context: "Cette phrase révolutionnaire remet en question le fonctionnement habituel des institutions publiques. Plutôt que d'exiger des jeunes qu'ils s'adaptent aux contraintes administratives, Schwartz propose que les structures s'organisent autour des besoins réels des usagers. Cette approche centrée sur la personne implique flexibilité, personnalisation et remise en question permanente des pratiques institutionnelles.",
+                reflection: "Nos organisations sont-elles vraiment centrées sur les besoins des jeunes ?"
+            },
+            {
+                theme: 'pink',
+                color: '#d60b52',
+                number: '5.5',
+                quote: "Il faut rompre avec la logique de guichet pour aller vers la logique de projet.",
+                page: 108,
+                source: "Chapitre VI \"Les institutions au service de la jeunesse\"",
+                themeName: 'Institutions & dispositifs',
+                keyIdea: "Du traitement administratif à l'accompagnement personnalisé.",
+                context: "Schwartz oppose deux philosophies d'intervention : la logique de guichet qui traite les demandes de manière standardisée, et la logique de projet qui construit des parcours personnalisés. Cette transformation implique de passer d'une approche réactive à une démarche proactive, de la gestion de dossiers à l'accompagnement de personnes. Elle nécessite une révolution culturelle dans les pratiques professionnelles et l'organisation des services.",
+                reflection: "Nos pratiques relèvent-elles vraiment de la logique de projet ou restons-nous dans la logique de guichet ?"
+            },
+            // 6. SENS DU TRAVAIL ET RELATION HUMAINE (5 cartes)
+            {
+                theme: 'brick',
+                color: '#9f3d3f',
+                number: '6.1',
+                quote: "Le travail n'est pas seulement un revenu, c'est un moyen de reconnaissance et d'appartenance.",
+                page: 115,
+                source: "Chapitre VII \"Le travail et la formation\"",
+                themeName: 'Sens du travail et relation humaine',
+                keyIdea: "Le travail comme vecteur d'intégration sociale.",
+                context: "Schwartz dépasse la vision purement économique du travail pour en révéler les dimensions psychosociales fondamentales. Le travail n'est pas qu'un moyen de subsistance, c'est un facteur d'identité, de reconnaissance sociale et d'appartenance à un collectif. Cette approche humaniste du travail nécessite de valoriser toutes les formes d'activité et de reconnaître leur contribution à la société. Elle implique aussi de lutter contre les emplois précaires qui ne permettent pas cette reconnaissance.",
+                reflection: "Comment aidons-nous les jeunes à trouver dans le travail reconnaissance et appartenance ?"
+            },
+            {
+                theme: 'brick',
+                color: '#9f3d3f',
+                number: '6.2',
+                quote: "Former, c'est donner confiance dans ses capacités.",
+                page: 118,
+                source: "Chapitre VII \"Le travail et la formation\"",
+                themeName: 'Sens du travail et relation humaine',
+                keyIdea: "La formation comme révélateur de potentiels.",
+                context: "Cette citation révèle la philosophie pédagogique de Schwartz : la formation ne consiste pas seulement à transmettre des savoirs, mais à révéler et développer les capacités de chacun. Cette approche positive part du principe que tout individu possède des potentialités qu'il s'agit de découvrir et de cultiver. Elle nécessite une pédagogie de la réussite qui valorise les acquis et transforme les difficultés en opportunités d'apprentissage.",
+                reflection: "Nos formations développent-elles vraiment la confiance en soi des jeunes ?"
+            },
+            {
+                theme: 'brick',
+                color: '#9f3d3f',
+                number: '6.3',
+                quote: "L'accompagnement est un acte éducatif avant d'être une procédure.",
+                page: 120,
+                source: "Chapitre VII \"Le travail et la formation\"",
+                themeName: 'Sens du travail et relation humaine',
+                keyIdea: "La primauté de la relation éducative.",
+                context: "Schwartz distingue clairement l'accompagnement éducatif de la simple application de procédures administratives. L'accompagnement véritable vise la transformation de la personne, son développement, son émancipation. Cette dimension éducative nécessite du temps, de la patience et une véritable relation humaine. Elle s'oppose à la logique gestionnaire qui réduit l'accompagnement à une série d'étapes standardisées.",
+                reflection: "Nos pratiques d'accompagnement privilégient-elles la relation éducative ou les procédures ?"
+            },
+            {
+                theme: 'brick',
+                color: '#9f3d3f',
+                number: '6.4',
+                quote: "Le conseiller n'est pas un technicien, mais un médiateur de sens.",
+                page: 122,
+                source: "Chapitre VII \"Le travail et la formation\"",
+                themeName: 'Sens du travail et relation humaine',
+                keyIdea: "La dimension humaine prime sur la technique.",
+                context: "Schwartz définit le rôle du conseiller au-delà de la simple application de procédures. Le conseiller devient un accompagnateur qui aide le jeune à donner du sens à son parcours, à ses choix, à ses difficultés. Cette posture nécessite des qualités d'écoute, d'empathie et de compréhension des enjeux sociaux. Le conseiller devient un passeur qui aide à construire du sens dans un monde complexe.",
+                reflection: "Comment cultivons-nous cette dimension de médiation de sens dans nos pratiques professionnelles ?"
+            },
+            {
+                theme: 'brick',
+                color: '#9f3d3f',
+                number: '6.5',
+                quote: "Le respect du jeune et la confiance mutuelle sont la base de toute réussite.",
+                page: 124,
+                source: "Chapitre VII \"Le travail et la formation\"",
+                themeName: 'Sens du travail et relation humaine',
+                keyIdea: "La relation de confiance comme fondement.",
+                context: "Cette citation synthétise l'éthique relationnelle de Schwartz. Sans respect mutuel et confiance réciproque, aucun accompagnement véritable n'est possible. Cette relation de confiance se construit dans la durée, par la cohérence entre les paroles et les actes, par l'écoute authentique et la reconnaissance de la dignité de chaque personne. Elle constitue le socle sur lequel peuvent s'appuyer tous les apprentissages et toutes les transformations.",
+                reflection: "Comment construisons-nous concrètement cette relation de confiance avec les jeunes ?"
+            },
+            // 7. FORMATION (4 cartes)
+            {
+                theme: 'brown',
+                color: '#8b4513',
+                number: '7.1',
+                quote: "La qualification n'est pas un diplôme, c'est une reconnaissance sociale.",
+                page: 130,
+                source: "Chapitre VIII \"Formation et qualification\"",
+                themeName: 'Formation',
+                keyIdea: "La valeur d'une personne ne se résume pas à un titre.",
+                context: "Schwartz dénonçait déjà la survalorisation du diplôme. Pour lui, la qualification se construit dans l'expérience, la responsabilité et la reconnaissance des pairs. Cette vision humaniste refuse de réduire la valeur d'une personne à ses titres scolaires. Dans les Missions Locales, cette phrase résonne fortement : l'accompagnement vise à révéler la valeur des jeunes, pas seulement à certifier leurs parcours. Il s'agit de reconnaître et valoriser toutes les compétences, qu'elles soient formelles ou informelles.",
+                reflection: "Comment révélons-nous et valorisons-nous les compétences non certifiées des jeunes ?"
+            },
+            {
+                theme: 'brown',
+                color: '#8b4513',
+                number: '7.2',
+                quote: "Former, ce n'est pas remplir des têtes, c'est ouvrir des possibles.",
+                page: 132,
+                source: "Chapitre VIII \"Formation et qualification\"",
+                themeName: 'Formation',
+                keyIdea: "La formation doit libérer, pas formater.",
+                context: "Schwartz défend une pédagogie de l'ouverture et du sens contre l'approche mécaniste qui considère l'apprenant comme un réceptacle passif. Apprendre, c'est susciter le désir d'agir et de comprendre, développer l'esprit critique et la créativité. Cette vision émancipatrice de la formation s'oppose au formatage qui standardise les esprits. L'accompagnement à la formation en Mission Locale devrait redonner envie d'apprendre, reconnecter le jeune à son pouvoir d'agir et à sa capacité de transformation du monde.",
+                reflection: "Nos formations libèrent-elles le potentiel des jeunes ou les formatent-elles ?"
+            },
+            {
+                theme: 'brown',
+                color: '#8b4513',
+                number: '7.3',
+                quote: "L'école doit préparer à comprendre le monde, pas seulement à y entrer.",
+                page: 134,
+                source: "Chapitre VIII \"Formation et qualification\"",
+                themeName: 'Formation',
+                keyIdea: "L'éducation est un projet citoyen, pas seulement économique.",
+                context: "Cette phrase rappelle la mission éducative fondamentale de toute société. Comprendre le monde, c'est pouvoir y participer activement et le transformer. Schwartz refuse la vision utilitariste de l'éducation qui ne viserait qu'à produire de la main-d'œuvre adaptée aux besoins économiques. L'éducation doit former des citoyens éclairés, capables d'analyse critique et d'engagement démocratique. La Mission Locale prolonge ce rôle éducatif : elle prépare à la vie sociale, professionnelle et démocratique dans toutes ses dimensions.",
+                reflection: "Notre accompagnement prépare-t-il les jeunes à comprendre et transformer le monde ?"
+            },
+            {
+                theme: 'brown',
+                color: '#8b4513',
+                number: '7.4',
+                quote: "Les jeunes apprennent plus d'un échec vécu que d'une théorie écoutée.",
+                page: 136,
+                source: "Chapitre VIII \"Formation et qualification\"",
+                themeName: 'Formation',
+                keyIdea: "L'erreur est une source d'apprentissage.",
+                context: "Schwartz défend une pédagogie expérimentale qui valorise l'apprentissage par l'action et l'expérience directe. L'essai, la prise de risque et la confrontation à l'échec font partie intégrante du processus éducatif. Cette approche s'oppose à l'enseignement magistral et théorique qui maintient l'apprenant dans la passivité. L'échec devient une opportunité d'apprentissage, un moment de réflexion et de progression. L'accompagnement doit sécuriser ces apprentissages expérientiels plutôt que sanctionner les faux pas, créer un environnement où l'erreur est permise et formatrice.",
+                reflection: "Comment transformons-nous les échecs des jeunes en opportunités d'apprentissage ?"
+            },
+            // 8. TRAVAIL & VALEUR (4 cartes)
+            {
+                theme: 'teal',
+                color: '#008080',
+                number: '8.1',
+                quote: "Le travail ne doit pas être seulement un gagne-pain, mais un moyen de se construire.",
+                page: 140,
+                source: "Chapitre IX \"Travail et construction de soi\"",
+                themeName: 'Travail & valeur',
+                keyIdea: "Le travail est un acte de reconnaissance et de sens.",
+                context: "Schwartz invite à repenser le rapport au travail : au-delà du revenu, il représente un lieu d'identité, de lien social et de développement personnel. Cette vision humaniste du travail dépasse la simple fonction économique pour en révéler les dimensions psychosociales fondamentales. Le travail devient un espace de construction identitaire, de reconnaissance sociale et d'épanouissement personnel. Les parcours d'insertion doivent donc viser une insertion choisie et porteuse de sens, qui permette aux jeunes de se réaliser et de contribuer positivement à la société.",
+                reflection: "Comment aidons-nous les jeunes à trouver du sens dans leur travail ?"
+            },
+            {
+                theme: 'teal',
+                color: '#008080',
+                number: '8.2',
+                quote: "La crise du travail est d'abord une crise de la reconnaissance.",
+                page: 142,
+                source: "Chapitre IX \"Travail et construction de soi\"",
+                themeName: 'Travail & valeur',
+                keyIdea: "Le manque de reconnaissance mine la société.",
+                context: "Derrière la précarité économique, Schwartz identifie une crise plus profonde : la perte de considération et de reconnaissance sociale. Les jeunes ont besoin d'être reconnus comme acteurs à part entière, porteurs de valeur et de potentiel. Cette reconnaissance ne peut se limiter au salaire, elle doit s'exprimer dans la qualité des relations de travail, l'autonomie accordée et la valorisation des compétences. Les Missions Locales réhabilitent cette reconnaissance par l'écoute authentique, la valorisation des compétences réelles et la construction de parcours qui redonnent confiance et dignité.",
+                reflection: "Comment créons-nous de la reconnaissance pour les jeunes que nous accompagnons ?"
+            },
+            {
+                theme: 'teal',
+                color: '#008080',
+                number: '8.3',
+                quote: "Nous préparons les jeunes à des emplois qui n'existent plus.",
+                page: 144,
+                source: "Chapitre IX \"Travail et construction de soi\"",
+                themeName: 'Travail & valeur',
+                keyIdea: "Les systèmes de formation sont en décalage avec les mutations sociales.",
+                context: "Schwartz interroge la rigidité des modèles éducatifs face aux transformations rapides du monde du travail. Cette critique visionnaire anticipe les mutations technologiques et sociétales qui bouleversent l'emploi. L'avenir se construit dans la capacité à s'adapter, à apprendre tout au long de la vie, à développer des compétences transversales plutôt que des savoir-faire figés. Les Missions Locales doivent préparer les jeunes à l'évolution permanente du monde du travail, développer leur agilité et leur capacité d'adaptation plutôt que de les former à des métiers en voie de disparition.",
+                reflection: "Préparons-nous les jeunes aux métiers de demain ou d'hier ?"
+            },
+            {
+                theme: 'teal',
+                color: '#008080',
+                number: '8.4',
+                quote: "L'économie moderne ne manque pas de travail, mais de sens.",
+                page: 146,
+                source: "Chapitre IX \"Travail et construction de soi\"",
+                themeName: 'Travail & valeur',
+                keyIdea: "La crise du sens précède la crise économique.",
+                context: "Pour Schwartz, l'enjeu n'est pas seulement de créer des emplois, mais de leur redonner une signification humaine et sociale. Cette analyse profonde révèle que derrière la crise de l'emploi se cache une crise plus fondamentale du sens du travail. Les jeunes aspirent à une activité qui ait du sens, qui contribue au bien commun, qui leur permette de s'épanouir. L'insertion doit donc s'accompagner d'une réflexion sur le sens du travail, sur la contribution sociale et sur l'articulation entre épanouissement personnel et utilité collective.",
+                reflection: "Comment aidons-nous les jeunes à donner du sens à leur activité professionnelle ?"
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let currentView = 'recto';
+
+        function showView(view) {
+            // Hide all views
+            document.getElementById('rectoView').classList.add('hidden');
+            document.getElementById('versoView').classList.add('hidden');
+            document.getElementById('annexeView').classList.add('hidden');
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected view
+            document.getElementById(view + 'View').classList.remove('hidden');
+            document.getElementById(view + 'Btn').classList.add('active');
+            
+            currentView = view;
+            updateCard();
+        }
+
+        function updateCard() {
+            const card = cards[currentCardIndex];
+            
+            if (currentView === 'recto') {
+                const cardElement = document.getElementById('card');
+                
+                // Reset classes
+                cardElement.className = 'card pastel-bg ' + card.theme;
+                
+                document.getElementById('cardBorder').style.background = card.color;
+                document.getElementById('cardNumber').style.color = card.color;
+                document.getElementById('cardNumber').textContent = card.number;
+                document.getElementById('quote').textContent = `"${card.quote}"`;
+                document.querySelector('.source').innerHTML = `Bertrand Schwartz, Rapport sur l'insertion sociale et professionnelle des jeunes, La Documentation Française, 1981, p. ${card.page}`;
+                
+                // Update network emblem
+                const emblemImg = document.querySelector('.network-emblem img');
+                if (emblemImg) {
+                    emblemImg.src = 'https://media.canva.com/v2/image-resize/format:PNG/height:550/quality:100/uri:ifs%3A%2F%2FM%2F41287ce3-e891-412b-b606-78f5273a713f/watermark:F/width:311?csig=AAAAAAAAAAAAAAAAAAAAAP1BDPhVlOFeU16Nbz4PQpjzpksB5W5TZICleak76INv&exp=1760944897&osig=AAAAAAAAAAAAAAAAAAAAAG64_5gTMDCOzW7nEkBzevbj219eLeoDU-OQnYCSEHac&signer=media-rpc&x-canva-quality=thumbnail_large';
+                }
+            }
+            
+            if (currentView === 'verso') {
+                document.getElementById('versoNumber').textContent = card.number;
+                // Update verso border color
+                const versoCard = document.querySelector('.card-verso');
+                if (versoCard) {
+                    versoCard.style.borderColor = card.color;
+                }
+            }
+            
+            if (currentView === 'annexe') {
+                document.getElementById('annexeNumber').textContent = card.number;
+                document.getElementById('annexeQuote').textContent = `"${card.quote}"`;
+                document.getElementById('annexeSource').textContent = `(Bertrand Schwartz, Rapport sur l'insertion sociale et professionnelle des jeunes, La Documentation Française, 1981, p. ${card.page})`;
+                document.getElementById('annexeKey').textContent = card.keyIdea || "Idée clé à développer.";
+                document.getElementById('annexeContext').textContent = card.context || "Contextualisation à développer.";
+                document.getElementById('annexeReflection').textContent = card.reflection || "Question de réflexion à développer.";
+                
+                // Update border color for annexe entry
+                const annexeEntry = document.getElementById('annexeContent');
+                annexeEntry.style.borderLeftColor = card.color;
+            }
+            
+            document.getElementById('currentCard').textContent = currentCardIndex + 1;
+            document.getElementById('totalCards').textContent = cards.length;
+            document.getElementById('currentTheme').textContent = card.themeName;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentCardIndex === 0;
+            document.getElementById('nextBtn').disabled = currentCardIndex === cards.length - 1;
+        }
+
+        function changeTheme(theme, color) {
+            // Find first card of this theme
+            const themeIndex = cards.findIndex(card => card.theme === theme);
+            if (themeIndex !== -1) {
+                currentCardIndex = themeIndex;
+                updateCard();
+            }
+        }
+
+        function nextCard() {
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                updateCard();
+            }
+        }
+
+        function previousCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard();
+            }
+        }
+
+        function printCard() {
+            const card = cards[currentCardIndex];
+            const printWindow = window.open('', '_blank');
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Carte ${card.number} - Les Boussoles de Bertrand Schwartz</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Muli:ital,wght@0,400;0,700;1,400&family=Pacifico&display=swap" rel="stylesheet">
+                    <style>
+                        @page { 
+                            size: A6 portrait; 
+                            margin: 0; 
+                        }
+                        body { 
+                            margin: 0; 
+                            padding: 0; 
+                            font-family: 'Muli', sans-serif;
+                        }
+                        .print-card {
+                            width: 105mm;
+                            height: 148mm;
+                            background: linear-gradient(135deg, #ffffff 0%, ${card.color}08 100%);
+                            position: relative;
+                            overflow: hidden;
+                        }
+                        .card-border {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 8mm;
+                            background: ${card.color};
+                        }
+                        .card-number {
+                            position: absolute;
+                            top: 15mm;
+                            left: 15mm;
+                            font-size: 10pt;
+                            font-weight: 700;
+                            color: ${card.color};
+                        }
+                        .card-content {
+                            padding: 45mm 20mm 20mm;
+                            height: calc(100% - 65mm);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                        }
+                        .quote {
+                            font-size: 18pt;
+                            font-weight: 700;
+                            line-height: 1.3;
+                            color: #2c3e50;
+                            letter-spacing: -0.3px;
+                        }
+                        .signature {
+                            position: absolute;
+                            bottom: 25mm;
+                            right: 20mm;
+                            font-family: 'Pacifico', cursive;
+                            font-size: 20pt;
+                            color: #000;
+                            opacity: 0.3;
+                        }
+                        .source {
+                            position: absolute;
+                            bottom: 15mm;
+                            right: 15mm;
+                            font-size: 7pt;
+                            font-style: italic;
+                            color: #6c757d;
+                            text-align: right;
+                            line-height: 1.3;
+                            max-width: 60mm;
+                        }
+                        .logo {
+                            display: none;
+                        }
+                        .network-emblem {
+                            position: absolute;
+                            bottom: 15mm;
+                            left: 20mm;
+                            opacity: 0.8;
+                        }
+                        .network-emblem img {
+                            height: 24mm;
+                            width: auto;
+                            filter: grayscale(10%);
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="print-card">
+                        <div class="card-border"></div>
+                        <div class="card-number">${card.number}</div>
+                        <div class="card-content">
+                            <div class="quote">"${card.quote}"</div>
+                        </div>
+                        <div class="network-emblem">
+                            <img src="https://media.canva.com/v2/image-resize/format:PNG/height:550/quality:100/uri:ifs%3A%2F%2FM%2F41287ce3-e891-412b-b606-78f5273a713f/watermark:F/width:311?csig=AAAAAAAAAAAAAAAAAAAAAP1BDPhVlOFeU16Nbz4PQpjzpksB5W5TZICleak76INv&exp=1760944897&osig=AAAAAAAAAAAAAAAAAAAAAG64_5gTMDCOzW7nEkBzevbj219eLeoDU-OQnYCSEHac&signer=media-rpc&x-canva-quality=thumbnail_large" alt="Réseau des Missions Locales">
+                        </div>
+                        <div class="signature">BS</div>
+                        <div class="source">Bertrand Schwartz, Rapport sur l'insertion sociale et professionnelle des jeunes, La Documentation Française, 1981, p. ${card.page}</div>
+
+                    </div>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // Game functions
+        function drawRandomCard() {
+            const randomIndex = Math.floor(Math.random() * cards.length);
+            currentCardIndex = randomIndex;
+            
+            // Add animation
+            const cardElement = document.getElementById('card');
+            cardElement.classList.add('draw-animation');
+            
+            // Hide theme selector if visible
+            document.getElementById('themeSelector').classList.add('hidden');
+            
+            setTimeout(() => {
+                updateCard();
+                cardElement.classList.remove('draw-animation');
+            }, 400);
+            
+            // Scroll to card
+            document.querySelector('.card-display').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+
+        function drawThemeCard() {
+            const themeSelector = document.getElementById('themeSelector');
+            themeSelector.classList.toggle('hidden');
+        }
+
+        function drawFromTheme(theme) {
+            const themeCards = cards.filter(card => card.theme === theme);
+            const randomIndex = Math.floor(Math.random() * themeCards.length);
+            const selectedCard = themeCards[randomIndex];
+            
+            // Find the index in the main cards array
+            currentCardIndex = cards.findIndex(card => 
+                card.number === selectedCard.number && card.theme === selectedCard.theme
+            );
+            
+            // Add animation
+            const cardElement = document.getElementById('card');
+            cardElement.classList.add('draw-animation');
+            
+            // Hide theme selector
+            document.getElementById('themeSelector').classList.add('hidden');
+            
+            setTimeout(() => {
+                updateCard();
+                cardElement.classList.remove('draw-animation');
+            }, 400);
+            
+            // Scroll to card
+            document.querySelector('.card-display').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+
+        function showGameRules() {
+            document.getElementById('gameModal').classList.remove('hidden');
+        }
+
+        function closeGameModal() {
+            document.getElementById('gameModal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('gameModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeGameModal();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeGameModal();
+                document.getElementById('themeSelector').classList.add('hidden');
+            }
+            if (e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                drawRandomCard();
+            }
+            if (e.key === 'r' || e.key === 'R') {
+                e.preventDefault();
+                showGameRules();
+            }
+        });
+
+        // Initialize
+        updateCard();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'991587e924c0f9af',t:'MTc2MDkzMjAxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
